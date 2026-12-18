@@ -1,0 +1,8 @@
+[package]
+name = "ambulance-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Core transport checklist and listing metadata for Tinku ambulance service 24 hours"
+
+[dependencies]

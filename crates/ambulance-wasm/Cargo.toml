@@ -1,0 +1,16 @@
+[package]
+name = "ambulance-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "WebAssembly bindings for Tinku ambulance service landing page"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ambulance-core = { path = "../ambulance-core" }
+wasm-bindgen = "0.2"
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false
