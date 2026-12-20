@@ -1,0 +1,17 @@
+{
+  "name": "ambulance-wasm",
+  "type": "module",
+  "description": "WebAssembly bindings for Tinku ambulance service landing page",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "ambulance_wasm_bg.wasm",
+    "ambulance_wasm.js",
+    "ambulance_wasm.d.ts"
+  ],
+  "main": "ambulance_wasm.js",
+  "types": "ambulance_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
