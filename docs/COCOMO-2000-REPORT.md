@@ -1,24 +1,57 @@
-# COCOMO II (2000) Report: Tinku Ambulance Service
+# COCOMO II.2000 & COCOMO 81 Engineering Report — `Tinku Ambulance Service`
 
-**Model:** COCOMO II.2000 Post-Architecture, nominal scale factors. Reference: [Google Maps listing](https://maps.app.goo.gl/eqKrH87BgX2fECUT9?g_st=ac).
+- **Repository:** https://github.com/cyberia-org/tinku-ambulance
+- **Web Report (GitHub Pages):** https://cyberia-org.github.io/tinku-ambulance/cocomo.html
+- **Reference: [Google Maps listing](https://maps.app.goo.gl/eqKrH87BgX2fECUT9?g_st=ac).**
+- **Model:** COCOMO II.2000 Post-Architecture (Nominal, Classical Calibrated, AI-Tools Calibrated) & Basic COCOMO 81
+- **Exchange Rate:** `85 INR = 1 USD` (loaded annual rate `$11,257.20/PM`, `152 hrs/PM`)
+- **Excluded From SLOC:** `.git/`, `target/`, `pkg/`, `Cargo.lock`, `COCOMO-2000-REPORT.md`, `web/cocomo.html`, binary assets
 
-## 1. Size (non-blank lines, measured)
-| Module | Language | SLOC |
-|---|---|---:|
-| `crates/ambulance-core` (6 unit tests) | Rust | 136 |
-| `crates/ambulance-wasm` | Rust | 17 |
-| `web/` (`index.html`, `styles.css`, `app.js`) | HTML/CSS/JS | 164 |
-| Cargo manifests and CI/CD workflows | TOML/YAML | 80 |
-| **Total** | | **397 (0.397 KSLOC)** |
+---
 
-## 2. Scale Factors
-Sum of SF = 18.97, so E = 0.91 + 0.01 x 18.97 = **1.0997**.
+## 1. Source Lines of Code (SLOC) Breakdown
 
-## 3. Effort & Schedule
-- A = 2.94, C = 3.67, EAF = 0.92 (strong tooling, no runtime dependencies).
-- Effort = 2.94 x 0.397^1.0997 x 0.92 = **0.98 person-months**.
-- SE = 0.28 + 0.2 x (E - 0.91) = 0.3179. Schedule = 3.67 x 0.98^0.3179 = **3.65 months** (nominal).
-- Average staffing = 0.27 FTE.
+| Component / Language | Files | Total Lines | Blank | Comments | SLOC |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Web Frontend (`web/`) | 3 | 184 | 7 | 2 | **175** |
+| Rust (`crates/*`) | 4 | 195 | 22 | 5 | **168** |
+| Manifests, CI & Scripts | 3 | 66 | 6 | 0 | **60** |
+| Markdown Docs | 5 | 66 | 15 | 0 | **51** |
+| Other Config | 2 | 25 | 4 | 0 | **21** |
+| **Code, Configs & Build Subtotal** | **10** | — | — | — | **403** |
+| **All Tracked Text Total** | **17** | — | — | — | **475** |
 
-## 4. Summary
-0.397 KSLOC, about 0.98 PM and 3.6 months nominal. Delivered in one AI-assisted sprint. COCOMO calibrates for far larger systems, so the figures are indicative only.
+---
+
+## 2. COCOMO II.2000 & COCOMO 81 Estimates (USD & INR)
+
+### A. Code, Configs & Build Only ($K = 0.403$)
+
+| Model | $K$ | Effort $E$ (PM) | Hours (@152h) | Schedule $T$ (mo) | Team $P$ | Est. Cost (USD) | Est. Cost (INR) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Basic COCOMO 81 — Organic | 0.403 | 0.92 | 140.5 | 2.43 | 0.38 | **$10,404** | **8,84,364** |
+| Basic COCOMO 81 — Semi-Detached | 0.403 | 1.08 | 164.8 | 2.57 | 0.42 | **$12,204** | **10,37,319** |
+| COCOMO II.2000 — Nominal | 0.403 | 1.08 | 164.5 | 3.76 | 0.29 | **$12,182** | **10,35,501** |
+| COCOMO II.2000 — Classical Calibrated | 0.403 | 0.54 | 81.7 | 3.04 | 0.18 | **$6,048** | **5,14,049** |
+| COCOMO II.2000 — AI-Tools Calibrated | 0.403 | 0.25 | 38.3 | 2.46 | 0.10 | **$2,837** | **2,41,170** |
+
+### B. All Tracked Text ($K = 0.475$)
+
+| Model | $K$ | Effort $E$ (PM) | Hours (@152h) | Schedule $T$ (mo) | Team $P$ | Est. Cost (USD) | Est. Cost (INR) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Basic COCOMO 81 — Organic | 0.475 | 1.10 | 166.9 | 2.59 | 0.42 | **$12,364** | **10,50,966** |
+| Basic COCOMO 81 — Semi-Detached | 0.475 | 1.30 | 198.1 | 2.74 | 0.48 | **$14,671** | **12,47,003** |
+| COCOMO II.2000 — Nominal | 0.475 | 1.30 | 197.1 | 3.99 | 0.33 | **$14,596** | **12,40,671** |
+| COCOMO II.2000 — Classical Calibrated | 0.475 | 0.64 | 96.7 | 3.20 | 0.20 | **$7,158** | **6,08,444** |
+| COCOMO II.2000 — AI-Tools Calibrated | 0.475 | 0.30 | 44.9 | 2.58 | 0.11 | **$3,323** | **2,82,497** |
+
+---
+
+## 3. Executive Summary
+
+| Key Metric | Code & Configs Only | All Tracked Text |
+| :--- | ---: | ---: |
+| **Codebase Size** | **403 SLOC** (`10` files) | **475 SLOC** (`17` files) |
+| **COCOMO II.2000 — Nominal** | **1.08 PM** · 3.76 mo · **$12,182** (`10,35,501 INR`) | 1.30 PM · 3.99 mo · **$14,596** (`12,40,671 INR`) |
+| **COCOMO II.2000 — Classical Calibrated** | **0.54 PM** · 3.04 mo · **$6,048** (`5,14,049 INR`) | 0.64 PM · 3.20 mo · **$7,158** (`6,08,444 INR`) |
+| **COCOMO II.2000 — AI-Tools Calibrated** | **0.25 PM** · 2.46 mo · **$2,837** (`2,41,170 INR`) | 0.30 PM · 2.58 mo · **$3,323** (`2,82,497 INR`) |
